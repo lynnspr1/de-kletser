@@ -14,6 +14,10 @@
   --blush:      #FDF6EE;
   --pad:        clamp(1.5rem, 5vw, 5rem);
   --max:        1280px;
+  --radius-lg:  22px;
+  --radius-md:  16px;
+  --spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-photo: 0 2px 4px rgba(30,19,12,0.08), 0 18px 40px -16px rgba(107,58,42,0.45);
 }
 
 /* ── Reset & Base ── */
@@ -336,7 +340,6 @@ img { display: block; max-width: 100%; }
 .lokaal-section {
   background: var(--cream);
   padding: clamp(3.5rem, 6vw, 5.5rem) var(--pad);
-  border-top: 1px solid rgba(212,185,138,0.35);
 }
 .lokaal-inner {
   max-width: var(--max);
@@ -387,12 +390,12 @@ img { display: block; max-width: 100%; }
 
 .menu-card {
   background: var(--blush);
-  border: 1px solid rgba(212,185,138,0.4);
+  border-radius: var(--radius-lg);
   padding: 2rem 2rem 2.25rem;
   box-shadow:
-    0 2px 8px rgba(30,19,12,0.05),
-    0 1px 2px rgba(30,19,12,0.04);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+    0 1px 2px rgba(107,58,42,0.05),
+    0 10px 30px -12px rgba(107,58,42,0.16);
+  transition: box-shadow 0.4s var(--spring), transform 0.4s var(--spring);
 }
 .menu-card:hover {
   box-shadow:
@@ -407,8 +410,20 @@ img { display: block; max-width: 100%; }
   color: var(--terracotta);
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1.5px solid rgba(181,82,42,0.2);
+  position: relative;
   letter-spacing: -0.01em;
+}
+.menu-card-heading::after,
+.menu-card h3::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--terracotta);
+  opacity: 0.55;
 }
 
 .menu-list {
@@ -472,8 +487,7 @@ img { display: block; max-width: 100%; }
   background: rgba(245,240,232,0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(212,185,138,0.4);
-  box-shadow: 0 2px 12px rgba(30,19,12,0.06);
+  box-shadow: 0 8px 20px -14px rgba(107,58,42,0.35);
   overflow-x: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -486,15 +500,19 @@ img { display: block; max-width: 100%; }
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--terracotta);
-  border: 1.5px solid rgba(181,82,42,0.3);
-  padding: 0.35em 0.9em;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  background: rgba(181,82,42,0.08);
+  border-radius: 999px;
+  padding: 0.45em 1.05em;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.3s var(--spring);
 }
 .menu-cat-nav a:hover {
   background: var(--terracotta);
   color: var(--cream);
-  border-color: var(--terracotta);
+  transform: translateY(-1px);
 }
+.menu-cat-nav a:active { transform: translateY(0); }
+.menu-cat-nav a:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
 
 /* ── Full-width card ── */
 .menu-card--full {
@@ -694,9 +712,9 @@ img { display: block; max-width: 100%; }
   width: 100%;
   max-width: 420px;
 }
-.hours-table tr {
-  border-bottom: 1px solid rgba(245,240,232,0.07);
-}
+.hours-table tr:nth-child(odd) td { background: rgba(245,240,232,0.04); }
+.hours-table td:first-child { border-radius: 10px 0 0 10px; padding-left: 0.9rem !important; }
+.hours-table td:last-child  { border-radius: 0 10px 10px 0; padding-right: 0.9rem !important; }
 .hours-table tr:last-child { border-bottom: none; }
 .hours-table td {
   padding: 0.55rem 0;
@@ -971,8 +989,6 @@ footer {
     overflow: hidden;
   }
   .over-photo {
-    border-right: none;
-    border-bottom: 1px solid rgba(212,185,138,0.2);
     min-height: 340px;
   }
   .menu-grid { grid-template-columns: 1fr; }
@@ -1054,3 +1070,176 @@ footer {
   }
   .hero-logo { width: clamp(200px, 72vw, 340px); }
 }
+
+/* ═══════════════════════════════════════════
+   SFEER — foto's & zachtere vormen
+═══════════════════════════════════════════ */
+
+/* ── Bewegende fotostrook ── */
+.foto-strip {
+  background: var(--blush);
+  padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+  overflow: hidden;
+}
+.foto-strip-track {
+  display: flex;
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  width: max-content;
+  animation: strip-scroll 70s linear infinite;
+}
+.foto-strip:hover .foto-strip-track { animation-play-state: paused; }
+.foto-strip figure {
+  flex: 0 0 auto;
+  height: clamp(220px, 24vw, 320px);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.5s var(--spring);
+  background: var(--sand);
+}
+.foto-strip figure:nth-child(3n+1) { --tilt: -2.2deg; }
+.foto-strip figure:nth-child(3n+2) { --tilt: 1.6deg; margin-top: 1.25rem; }
+.foto-strip figure:nth-child(3n)   { --tilt: -0.8deg; margin-top: 0.4rem; }
+.foto-strip figure:hover { transform: rotate(0deg) scale(1.04); }
+.foto-strip img { height: 100%; width: auto; max-width: none; }
+@keyframes strip-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Over ons: collage in plaats van harde fotohelft ── */
+.over-ons .over-inner { align-items: center; }
+.over-photo.over-collage {
+  background: transparent;
+  overflow: visible;
+  min-height: 0;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 4rem);
+}
+.over-photo.over-collage::after { display: none; }
+.over-collage { position: relative; }
+.over-collage-main {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+  aspect-ratio: 4 / 5;
+  max-width: 440px;
+  transform: rotate(-1.5deg);
+}
+.over-collage-main img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.over-collage-small {
+  position: absolute;
+  width: clamp(130px, 17vw, 210px);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 6px solid var(--blush);
+  box-shadow: var(--shadow-photo);
+  transition: transform 0.5s var(--spring);
+}
+.over-collage-small img { width: 100%; height: 100%; object-fit: cover; }
+.over-collage-small--a { right: clamp(0rem, 2vw, 2rem); top: 12%; transform: rotate(4deg); }
+.over-collage-small--b { right: clamp(2rem, 8vw, 7rem); bottom: 4%; transform: rotate(-3deg); }
+.over-collage-small:hover { transform: rotate(0deg) scale(1.05); z-index: 2; }
+
+/* ── Sfeergalerij ── */
+.sfeer-section {
+  background: var(--cream);
+  padding: clamp(4rem, 7vw, 6.5rem) var(--pad);
+}
+.sfeer-inner { max-width: var(--max); margin: 0 auto; }
+.sfeer-header { max-width: 620px; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.sfeer-header h2 { color: var(--espresso); margin-bottom: 0.75rem; }
+.sfeer-header p { font-size: 0.95rem; line-height: 1.75; color: rgba(30,19,12,0.72); }
+.sfeer-grid {
+  columns: 3;
+  column-gap: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+.sfeer-grid figure {
+  break-inside: avoid;
+  margin-bottom: clamp(0.75rem, 1.6vw, 1.25rem);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+  background: var(--sand);
+}
+.sfeer-grid img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sfeer-grid figure:hover img { transform: scale(1.04); }
+.sfeer-cta {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: rgba(30,19,12,0.7);
+}
+
+/* ── Foto's tussen de menukaart ── */
+.menu-photo {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-photo);
+  background: var(--sand);
+}
+.menu-photo img { width: 100%; height: auto; }
+.menu-photo--side { align-self: center; }
+.menu-photo-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.menu-photo-row { align-items: start; }
+.menu-photo-row .menu-photo:nth-child(1) { transform: rotate(-1deg); }
+.menu-photo-row .menu-photo:nth-child(3) { transform: rotate(1deg); }
+
+/* ── Contact & vacatures: fotorij ── */
+.photo-row {
+  max-width: var(--max);
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+.photo-row { align-items: start; }
+.photo-row figure {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 18px 40px -18px rgba(0,0,0,0.6);
+  transition: transform 0.5s var(--spring);
+}
+.photo-row figure:nth-child(1) { transform: rotate(-1.5deg); }
+.photo-row figure:nth-child(2) { transform: translateY(1.25rem); }
+.photo-row figure:nth-child(3) { transform: rotate(1.5deg); }
+.photo-row figure:hover { transform: rotate(0) translateY(-4px) scale(1.02); }
+.photo-row img { width: 100%; height: auto; }
+
+/* ── Donkere secties met ronde bovenkant ── */
+.contact-section:not(.contact-section--page) {
+  border-radius: 36px 36px 0 0;
+  margin-top: -36px;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .over-photo.over-collage { padding-bottom: 3.5rem; }
+  .over-collage-main { max-width: 78%; }
+  .sfeer-grid { columns: 2; }
+  .menu-photo--side { display: none; }
+}
+@media (max-width: 640px) {
+  .menu-photo-row { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .menu-photo-row .menu-photo:nth-child(3) { display: none; }
+  .photo-row figure:nth-child(2) { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto-strip-track { animation: none; }
+  .foto-strip { overflow-x: auto; }
+}
+.photo-row--jobs { margin: 2rem 0 0; }
+.photo-row--jobs figure { box-shadow: var(--shadow-photo); }
