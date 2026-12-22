@@ -1291,16 +1291,6 @@ footer {
 .polaroid--3 { --rot: -3deg; left: 68%; top: 6%;  z-index: 2; }
 .polaroid--4 { --rot: 6deg;  left: 18%; top: 53%; z-index: 4; }
 
-.dienst-section {
-  background: var(--cream);
-  padding: clamp(3.5rem, 6vw, 5.5rem) var(--pad) clamp(5rem, 8vw, 7rem);
-}
-.sfeer-grid--playful .sfeer-row figure { transition: transform 0.5s var(--spring); }
-.sfeer-grid--playful .sfeer-row figure:nth-child(odd)  { transform: rotate(-0.8deg); }
-.sfeer-grid--playful .sfeer-row figure:nth-child(even) { transform: rotate(0.8deg) translateY(6px); }
-.sfeer-grid--playful .sfeer-row figure:hover { transform: rotate(0) scale(1.03); z-index: 2; }
-.sfeer-grid--playful .sfeer-row figure:hover img { transform: none; }
-
 .jobs-cta {
   border-radius: 36px 36px 0 0;
   margin-top: -36px;
@@ -1313,5 +1303,4 @@ footer {
 }
 @media (max-width: 640px) {
   .jobs-hero--split { padding-top: 2.5rem; }
-  .sfeer-grid--playful .sfeer-row figure:nth-child(n) { transform: none; }
 }
