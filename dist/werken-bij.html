@@ -30,41 +30,22 @@
 
 
   <style>
-    /* ── Hero: compacter ── */
-    .jobs-hero {
-      min-height: 70vh !important;
-      background-image: url('/brand_assets/sfeer/werken-bij.webp') !important;
-      background-size: cover !important;
-      background-position: center 32% !important;
-      position: relative;
-    }
-
-    /* Donkere overlay zodat tekst leesbaar blijft */
-    .jobs-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(30,19,12,0.55);
-      z-index: 0;
-    }
-
-    .jobs-hero-inner {
-      position: relative;
-      z-index: 1;
-    }
-
     /* ── Gecombineerde inhoudssectie ── */
     .jobs-combined {
       display: grid;
       grid-template-columns: 55fr 45fr;
       background: var(--blush);
-      border-top: 1px solid rgba(30,19,12,0.08);
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      padding: clamp(3rem, 6vw, 5rem) var(--pad);
+      max-width: calc(var(--max) + 2 * var(--pad));
+      margin: 0 auto;
+      align-items: center;
     }
+    .jobs-combined-wrap { background: var(--blush); }
 
     /* Linkerkolom: intro tekst */
     .jobs-combined-left {
-      padding: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 5rem);
-      border-right: 1px solid rgba(30,19,12,0.08);
+      padding: 0 clamp(0rem, 2vw, 2rem) 0 0;
     }
 
     .jobs-combined-left .eyebrow {
@@ -90,21 +71,19 @@
     .jobs-combined-right {
       display: flex;
       flex-direction: column;
+      gap: 1.25rem;
     }
 
     .jobs-block-new {
-      padding: clamp(2.5rem, 4vw, 4rem) clamp(2rem, 4vw, 4rem);
-      flex: 1;
+      padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.75rem, 3vw, 2.5rem);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(107,58,42,0.05), 0 14px 34px -16px rgba(107,58,42,0.25);
+      transition: transform 0.5s var(--spring);
     }
-
-    .jobs-block-new:first-child {
-      border-bottom: 1px solid rgba(30,19,12,0.08);
-      background: var(--blush);
-    }
-
-    .jobs-block-new:last-child {
-      background: var(--cream);
-    }
+    .jobs-block-new:first-child { transform: rotate(-0.8deg); }
+    .jobs-block-new:last-child  { transform: rotate(0.6deg); margin-left: clamp(0rem, 2vw, 1.5rem); background: var(--cream); }
+    .jobs-block-new:hover { transform: rotate(0deg) translateY(-3px); }
 
     .jobs-block-new h3 {
       font-family: 'Lora', serif;
@@ -136,10 +115,12 @@
       content: '';
       position: absolute;
       left: 0;
-      top: 0.55em;
-      width: 6px;
-      height: 1.5px;
+      top: 0.5em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
       background: var(--terracotta);
+      opacity: 0.7;
     }
 
     /* Mobiel */
@@ -147,14 +128,13 @@
       .jobs-combined {
         grid-template-columns: 1fr;
       }
-      .jobs-combined-left {
-        border-right: none;
-        border-bottom: 1px solid rgba(30,19,12,0.08);
-      }
+      .jobs-combined-left { padding: 0; }
+      .jobs-combined-left h2 { white-space: normal; }
+      .jobs-block-new:last-child { margin-left: 0; }
     }
   </style>
-  <script type="module" crossorigin src="/assets/main-D3OkDhZR.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-jj1k43hO.css">
+  <script type="module" crossorigin src="/assets/main-DIB0AVyT.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-BhXuZJTz.css">
 </head>
 <body>
 
@@ -202,14 +182,22 @@
 <!-- ══════════════════════════════
      HERO
 ══════════════════════════════ -->
-<section class="jobs-hero">
-  <div class="jobs-hero-inner">
-    <span class="eyebrow" style="color: rgba(245,240,232,0.55);">Vacatures</span>
-    <h1>Kom werken bij<br>De Kletser</h1>
-    <p class="hero-sub">
-      We zoeken enthousiaste mensen die van aanpakken weten en die de gezelligste kroeg van Horst nog gezelliger maken.
-    </p>
-    <a href="#solliciteer" class="btn btn-cream">Direct solliciteren</a>
+<section class="jobs-hero jobs-hero--split tile-bg">
+  <div class="jobs-hero-grid">
+    <div class="jobs-hero-inner">
+      <span class="eyebrow" style="color: rgba(245,240,232,0.6);">Vacatures</span>
+      <h1>Kom werken bij<br>De Kletser</h1>
+      <p class="hero-sub">
+        We zoeken enthousiaste mensen die van aanpakken weten en die de gezelligste kroeg van Horst nog gezelliger maken.
+      </p>
+      <a href="#solliciteer" class="btn btn-cream">Direct solliciteren</a>
+    </div>
+    <div class="polaroid-pile">
+      <figure class="polaroid polaroid--1"><img src="/brand_assets/sfeer/team-achter-de-bar-sm.webp" srcset="/brand_assets/sfeer/team-achter-de-bar-sm.webp 1x, /brand_assets/sfeer/team-achter-de-bar.webp 2x" alt="Het team van De Kletser achter de bar" width="933" height="1400" fetchpriority="high" decoding="async"></figure>
+      <figure class="polaroid polaroid--2"><img src="/brand_assets/sfeer/team-sm.webp" srcset="/brand_assets/sfeer/team-sm.webp 1x, /brand_assets/sfeer/team.webp 2x" alt="Twee collega's van De Kletser lachen achter de bar" width="1120" height="1400" loading="eager" decoding="async"></figure>
+      <figure class="polaroid polaroid--3"><img src="/brand_assets/sfeer/avond-bartender-shaker-sm.webp" srcset="/brand_assets/sfeer/avond-bartender-shaker-sm.webp 1x, /brand_assets/sfeer/avond-bartender-shaker.webp 2x" alt="Bartender schudt een cocktail" width="934" height="1400" loading="eager" decoding="async"></figure>
+      <figure class="polaroid polaroid--4"><img src="/brand_assets/sfeer/achter-de-tap-sm.webp" srcset="/brand_assets/sfeer/achter-de-tap-sm.webp 1x, /brand_assets/sfeer/achter-de-tap.webp 2x" alt="Medewerker tapt een biertje" width="1120" height="1400" loading="eager" decoding="async"></figure>
+    </div>
   </div>
 </section>
 
@@ -217,7 +205,8 @@
 <!-- ══════════════════════════════
      INHOUD: intro + wie/wat als één geheel
 ══════════════════════════════ -->
-<section class="jobs-combined">
+<section class="jobs-combined-wrap">
+<div class="jobs-combined">
 
   <!-- Links: het verhaal -->
   <div class="jobs-combined-left">
@@ -229,11 +218,6 @@
     <p>
       We zijn nog maar net begonnen, dus je groeit vanaf het begin met ons mee. Veel lachen, aanpakken en samen iets moois neerzetten. Ervaring is mooi meegenomen, maar niet nodig. Als jij energie hebt en graag tussen de mensen staat, dan horen we graag van je.
     </p>
-    <div class="photo-row photo-row--jobs">
-      <figure><img src="/brand_assets/sfeer/team-sm.webp" alt="Twee collega's van De Kletser achter de bar" width="560" height="700" loading="lazy" decoding="async"></figure>
-      <figure><img src="/brand_assets/sfeer/achter-de-tap-sm.webp" alt="Medewerker tapt een biertje" width="560" height="700" loading="lazy" decoding="async"></figure>
-      <figure><img src="/brand_assets/sfeer/avond-bartender-shaker-sm.webp" alt="Bartender schudt een cocktail" width="467" height="700" loading="lazy" decoding="async"></figure>
-    </div>
   </div>
 
   <!-- Rechts: wie/wat gestapeld -->
@@ -265,6 +249,34 @@
 
   </div>
 
+</div>
+</section>
+
+
+<!-- ══════════════════════════════
+     EEN DIENST BIJ DE KLETSER
+══════════════════════════════ -->
+<section class="dienst-section">
+  <div class="sfeer-inner">
+    <div class="sfeer-header">
+      <span class="eyebrow">Achter de bar</span>
+      <h2>Zo ziet een dienst eruit</h2>
+    </div>
+    <div class="sfeer-grid sfeer-grid--playful">
+      <div class="sfeer-row">
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/tappen-close-up-sm.webp" srcset="/brand_assets/sfeer/tappen-close-up-sm.webp 1x, /brand_assets/sfeer/tappen-close-up.webp 2x" alt="Een biertje wordt getapt" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/lachen-met-gast-sm.webp" srcset="/brand_assets/sfeer/lachen-met-gast-sm.webp 1x, /brand_assets/sfeer/lachen-met-gast.webp 2x" alt="Medewerker lacht met een gast bij de deur" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/wok-op-het-terras-sm.webp" srcset="/brand_assets/sfeer/wok-op-het-terras-sm.webp 1x, /brand_assets/sfeer/wok-op-het-terras.webp 2x" alt="Medewerker kookt in de wok op het terras" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="sfeer-row">
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/hapjes-rondbrengen-sm.webp" srcset="/brand_assets/sfeer/hapjes-rondbrengen-sm.webp 1x, /brand_assets/sfeer/hapjes-rondbrengen.webp 2x" alt="Medewerker brengt hapjes rond" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/team-met-gast-sm.webp" srcset="/brand_assets/sfeer/team-met-gast-sm.webp 1x, /brand_assets/sfeer/team-met-gast.webp 2x" alt="Medewerker met een vaste gast" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/collegas-bij-de-deur-sm.webp" srcset="/brand_assets/sfeer/collegas-bij-de-deur-sm.webp 1x, /brand_assets/sfeer/collegas-bij-de-deur.webp 2x" alt="Twee collega's bij de deur van De Kletser" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/team-en-gasten-sm.webp" srcset="/brand_assets/sfeer/team-en-gasten-sm.webp 1x, /brand_assets/sfeer/team-en-gasten.webp 2x" alt="Medewerker met gasten in het café" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+        <figure style="--r:0.8"><img src="/brand_assets/sfeer/shotjes-rondbrengen-sm.webp" srcset="/brand_assets/sfeer/shotjes-rondbrengen-sm.webp 1x, /brand_assets/sfeer/shotjes-rondbrengen.webp 2x" alt="Shotjes worden rondgebracht" width="1120" height="1400" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </div>
 </section>
 
 

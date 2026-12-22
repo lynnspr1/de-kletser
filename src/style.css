@@ -363,9 +363,8 @@ img { display: block; max-width: 100%; }
 .menu-section {
   background: var(--cream);
   padding: clamp(4rem, 7vw, 7rem) var(--pad);
-  border-top: 1px solid rgba(212,185,138,0.35);
-  border-bottom: 1px solid rgba(212,185,138,0.35);
 }
+#menu.menu-section { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
 .menu-inner {
   max-width: var(--max);
   margin: 0 auto;
@@ -1145,39 +1144,38 @@ footer {
 /* ── Sfeergalerij ── */
 .sfeer-section {
   background: var(--cream);
-  padding: clamp(4rem, 7vw, 6.5rem) var(--pad);
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--pad) clamp(2rem, 4vw, 3rem);
 }
 .sfeer-inner { max-width: var(--max); margin: 0 auto; }
 .sfeer-header { max-width: 620px; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .sfeer-header h2 { color: var(--espresso); margin-bottom: 0.75rem; }
 .sfeer-header p { font-size: 0.95rem; line-height: 1.75; color: rgba(30,19,12,0.72); }
 .sfeer-grid {
-  columns: 3;
-  column-gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
 }
-.sfeer-grid figure {
-  break-inside: avoid;
-  margin-bottom: clamp(0.75rem, 1.6vw, 1.25rem);
+.sfeer-row {
+  display: flex;
+  gap: clamp(0.75rem, 1.6vw, 1.25rem);
+  align-items: flex-start;
+}
+.sfeer-row figure {
+  flex: var(--r) 1 0;
+  min-width: 0;
+  aspect-ratio: var(--r);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-photo);
   background: var(--sand);
 }
-.sfeer-grid img {
+.sfeer-row img {
   width: 100%;
-  height: auto;
+  height: 100%;
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.sfeer-grid figure:hover img { transform: scale(1.04); }
-.sfeer-cta {
-  margin-top: clamp(1.75rem, 3vw, 2.5rem);
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-  color: rgba(30,19,12,0.7);
-}
+.sfeer-row figure:hover img { transform: scale(1.04); }
+
 
 /* ── Foto's tussen de menukaart ── */
 .menu-photo {
@@ -1229,7 +1227,6 @@ footer {
 @media (max-width: 900px) {
   .over-photo.over-collage { padding-bottom: 3.5rem; }
   .over-collage-main { max-width: 78%; }
-  .sfeer-grid { columns: 2; }
   .menu-photo--side { display: none; }
 }
 @media (max-width: 640px) {
@@ -1237,9 +1234,84 @@ footer {
   .menu-photo-row .menu-photo:nth-child(3) { display: none; }
   .photo-row figure:nth-child(2) { transform: none; }
 }
+@media (max-width: 640px) {
+  .sfeer-grid { display: block; columns: 2; column-gap: 0.75rem; }
+  .sfeer-row { display: contents; }
+  .sfeer-row figure { display: block; width: 100%; margin-bottom: 0.75rem; break-inside: avoid; }
+}
 @media (prefers-reduced-motion: reduce) {
   .foto-strip-track { animation: none; }
   .foto-strip { overflow-x: auto; }
 }
 .photo-row--jobs { margin: 2rem 0 0; }
 .photo-row--jobs figure { box-shadow: var(--shadow-photo); }
+
+/* ═══════════════════════════════════════════
+   WERKEN BIJ — speelse hero & dienstfoto's
+═══════════════════════════════════════════ */
+.jobs-hero--split {
+  min-height: auto;
+  text-align: left;
+  padding: clamp(8rem, 12vw, 10rem) var(--pad) clamp(4rem, 7vw, 6rem);
+  overflow: hidden;
+}
+.jobs-hero-grid {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.jobs-hero--split .jobs-hero-inner { align-items: flex-start; max-width: 520px; }
+.jobs-hero--split .hero-sub { text-align: left; }
+
+.polaroid-pile {
+  position: relative;
+  height: clamp(420px, 44vw, 620px);
+}
+.polaroid {
+  position: absolute;
+  width: 32%;
+  max-width: 220px;
+  padding: 8px 8px 28px;
+  background: var(--cream);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2), 0 24px 50px -20px rgba(0,0,0,0.6);
+  transform: rotate(var(--rot));
+  transition: transform 0.5s var(--spring);
+}
+.polaroid img { width: 100%; height: auto; border-radius: 3px; }
+.polaroid:hover { transform: rotate(0deg) scale(1.06); z-index: 5; }
+.polaroid--1 { --rot: -5deg; left: 0;   top: 2%;  z-index: 2; }
+.polaroid--2 { --rot: 4deg;  left: 34%; top: 0;   z-index: 3; }
+.polaroid--3 { --rot: -3deg; left: 68%; top: 6%;  z-index: 2; }
+.polaroid--4 { --rot: 6deg;  left: 18%; top: 53%; z-index: 4; }
+
+.dienst-section {
+  background: var(--cream);
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--pad) clamp(5rem, 8vw, 7rem);
+}
+.sfeer-grid--playful .sfeer-row figure { transition: transform 0.5s var(--spring); }
+.sfeer-grid--playful .sfeer-row figure:nth-child(odd)  { transform: rotate(-0.8deg); }
+.sfeer-grid--playful .sfeer-row figure:nth-child(even) { transform: rotate(0.8deg) translateY(6px); }
+.sfeer-grid--playful .sfeer-row figure:hover { transform: rotate(0) scale(1.03); z-index: 2; }
+.sfeer-grid--playful .sfeer-row figure:hover img { transform: none; }
+
+.jobs-cta {
+  border-radius: 36px 36px 0 0;
+  margin-top: -36px;
+  position: relative;
+}
+
+@media (max-width: 900px) {
+  .jobs-hero-grid { grid-template-columns: 1fr; }
+  .polaroid-pile { height: clamp(360px, 100vw, 620px); max-width: 640px; }
+}
+@media (max-width: 640px) {
+  .jobs-hero--split { padding-top: 2.5rem; }
+  .sfeer-grid--playful .sfeer-row figure:nth-child(n) { transform: none; }
+}
